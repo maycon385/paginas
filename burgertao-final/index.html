@@ -434,7 +434,7 @@ footer p{color:var(--muted)}
 
 /* ===== TELA DE ENTRADA — ESTILO BRASA ===== */
 html.intro-locked,body.intro-locked{overflow:hidden!important;overscroll-behavior:none}
-#intro{position:fixed;inset:0;z-index:300;overflow:hidden;background:#000;color:#fff;isolation:isolate;touch-action:none;cursor:pointer;animation:introFailsafe .65s ease 5.4s forwards}
+#intro{position:fixed;inset:0;z-index:300;overflow:hidden;background:#000;color:#fff;isolation:isolate;touch-action:none;cursor:pointer;animation:introFailsafe .65s ease 9.4s forwards}
 .intro-panel{position:absolute;inset:0;overflow:hidden;will-change:transform;transition:transform 1.05s cubic-bezier(.76,0,.24,1) .16s}
 .intro-panel-left{clip-path:inset(0 50% 0 0)}
 .intro-panel-right{clip-path:inset(0 0 0 50%)}
@@ -509,7 +509,7 @@ html.intro-locked,body.intro-locked{overflow:hidden!important;overscroll-behavio
   document.addEventListener("keydown",function(e){
     if(!opening&&(e.key==="Escape"||e.key==="Enter"||e.key===" ")){e.preventDefault();openIntro();}
   });
-  autoTimer=setTimeout(openIntro,4000);
+  autoTimer=setTimeout(openIntro,8000);
   failsafeTimer=setTimeout(function(){if(document.getElementById("intro"))removeIntro();},5600);
   var btn=document.getElementById("introEnter");
   if(btn&&btn.focus){try{btn.focus({preventScroll:true});}catch(e){btn.focus();}}
