@@ -102,23 +102,38 @@ header{position:fixed;top:0;left:0;right:0;z-index:90;backdrop-filter:blur(14px)
 .dot{width:9px;height:9px;border-radius:50%;background:#888}
 .dot.on{background:var(--green);box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:pulse 1.8s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
-.stage{position:relative;aspect-ratio:1/1;max-height:640px;margin:0 auto;width:100%}
-.stage .glow{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(233,180,76,.34),rgba(193,39,45,.16) 55%,transparent 72%);filter:blur(6px)}
-.stage .ring{position:absolute;inset:4%;border:1px dashed rgba(233,180,76,.4);border-radius:50%;animation:spin 46s linear infinite}
-.stage .ring.r2{inset:11%;border-style:solid;border-color:rgba(233,180,76,.16);animation-direction:reverse}
+.stage{--rx:0;--ry:0;--px:0;--py:0;--bgx:0px;--shine:-55%;--shadow-x:0px;--shadow-scale:1;--shadow-opacity:.58;position:relative;aspect-ratio:1/1;max-height:640px;margin:0 auto;width:100%;perspective:1250px;perspective-origin:50% 44%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none}
+.stage:active{cursor:grabbing}
+.stage:focus-visible{box-shadow:0 0 0 2px rgba(233,180,76,.75);border-radius:36px}
+.stage .glow{position:absolute;inset:7%;border-radius:50%;background:radial-gradient(circle,rgba(233,180,76,.38),rgba(193,39,45,.18) 55%,transparent 72%);filter:blur(7px);translate:calc(var(--px)*-20px) calc(var(--py)*-14px);pointer-events:none}
+.stage .ring{position:absolute;inset:3.5%;border:1px dashed rgba(233,180,76,.42);border-radius:50%;animation:spin 48s linear infinite;translate:calc(var(--px)*-13px) calc(var(--py)*-9px);pointer-events:none}
+.stage .ring.r2{inset:10.5%;border-style:solid;border-color:rgba(233,180,76,.17);animation-direction:reverse;translate:calc(var(--px)*-7px) calc(var(--py)*-5px)}
 @keyframes spin{to{transform:rotate(360deg)}}
-#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
-#gl:active{cursor:grabbing}
-.hero-fallback{position:absolute;inset:6% 2%;background:var(--img-hero) center/cover;border-radius:48% 48% 26px 26px/38% 38% 26px 26px;box-shadow:var(--shadow);transition:opacity .7s ease;animation:floaty 5.5s ease-in-out infinite}
-.stage.three-on .hero-fallback{opacity:0;pointer-events:none}
-@keyframes floaty{50%{transform:translateY(-14px)}}
-.drag-hint{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);background:rgba(20,3,10,.72);border:1px solid var(--line);padding:8px 18px;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.08em;backdrop-filter:blur(8px);animation:hintPulse 2.2s ease-in-out infinite;white-space:nowrap;z-index:3}
+.orbit{position:absolute;left:7%;right:7%;bottom:4.5%;height:19%;border:1px dashed rgba(247,212,136,.5);border-radius:50%;transform:rotateX(74deg) rotateZ(0deg);animation:orbitSpin 18s linear infinite;translate:calc(var(--px)*-10px) calc(var(--py)*5px);pointer-events:none;filter:drop-shadow(0 0 7px rgba(233,180,76,.35))}
+.orbit.o2{left:15%;right:15%;bottom:7%;height:14%;border-style:solid;border-color:rgba(193,39,45,.42);animation-duration:26s;animation-direction:reverse}
+@keyframes orbitSpin{to{transform:rotateX(74deg) rotateZ(360deg)}}
+.photo-shadow{position:absolute;left:19%;right:19%;bottom:4.8%;height:8.5%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.88),rgba(0,0,0,.42) 48%,transparent 72%);filter:blur(13px);opacity:var(--shadow-opacity);transform:translateX(var(--shadow-x)) scaleX(var(--shadow-scale));pointer-events:none}
+.photo3d-wrap{position:absolute;inset:1% 0 7%;transform-style:preserve-3d;will-change:transform;pointer-events:none}
+.photo-arch{position:absolute;inset:2% 7% 3%;border:1px solid rgba(233,180,76,.48);border-radius:50% 50% 42% 42%/40% 40% 30% 30%;box-shadow:inset 0 0 55px rgba(233,180,76,.09),0 0 42px rgba(233,180,76,.12);transform:translate3d(calc(var(--ry)*-.38px),calc(var(--rx)*.3px),-58px);pointer-events:none}
+.photo-depth{position:absolute;inset:3% 2% 1%;background:var(--img-hero) calc(50% + var(--bgx)) 48%/auto 108% no-repeat;border-radius:50%;filter:blur(22px) saturate(1.35) brightness(.72);opacity:.72;transform:translate3d(calc(var(--ry)*-.62px),calc(var(--rx)*.48px),-86px) scale(.97);pointer-events:none}
+.photo-main{position:absolute;inset:0;background:var(--img-hero) calc(50% + var(--bgx)) 48%/auto 108% no-repeat;filter:saturate(1.09) contrast(1.04);-webkit-mask-image:radial-gradient(ellipse 74% 70% at 50% 46%,#000 57%,rgba(0,0,0,.92) 68%,transparent 82%);mask-image:radial-gradient(ellipse 74% 70% at 50% 46%,#000 57%,rgba(0,0,0,.92) 68%,transparent 82%);overflow:hidden;transform:translateZ(24px);pointer-events:none}
+.photo-main:before{content:"";position:absolute;inset:-8% -16%;background:linear-gradient(90deg,rgba(0,0,0,.46),transparent 24%,rgba(255,224,166,.13) 49%,transparent 73%,rgba(0,0,0,.5));transform:translateX(calc(var(--ry)*.42px));mix-blend-mode:multiply;pointer-events:none}
+.photo-main:after{content:"";position:absolute;inset:0;background:radial-gradient(75% 62% at 50% 40%,transparent 48%,rgba(20,3,10,.28) 82%,rgba(20,3,10,.58));pointer-events:none}
+.photo-shine{position:absolute;inset:-24% -42%;z-index:2;background:linear-gradient(104deg,transparent 37%,rgba(255,236,190,.05) 44%,rgba(255,236,190,.34) 50%,rgba(255,255,255,.1) 55%,transparent 64%);transform:translateX(var(--shine)) skewX(-13deg);mix-blend-mode:screen;pointer-events:none}
+.photo-orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,244,205,.95),rgba(233,180,76,.48) 38%,rgba(193,39,45,.08) 72%);filter:blur(7px);box-shadow:0 0 34px rgba(233,180,76,.5);pointer-events:none}
+.photo-orb.orb1{width:54px;height:54px;left:5%;bottom:20%;transform:translate3d(calc(var(--ry)*.72px),calc(var(--rx)*-.55px),82px);opacity:.46}
+.photo-orb.orb2{width:30px;height:30px;right:7%;top:18%;transform:translate3d(calc(var(--ry)*.95px),calc(var(--rx)*-.7px),105px);opacity:.55}
+.stage-particles{position:absolute;inset:0;pointer-events:none;z-index:2}
+.stage-particles i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fff3cf,#e9b44c 55%,transparent 72%);box-shadow:0 0 12px rgba(233,180,76,.8);opacity:var(--o);translate:calc(var(--px)*var(--d)) calc(var(--py)*var(--d));animation:particleFloat var(--dur) ease-in-out var(--delay) infinite alternate}
+@keyframes particleFloat{from{transform:translate3d(0,7px,0) scale(.82)}to{transform:translate3d(0,-13px,0) scale(1.14)}}
+.drag-hint{position:absolute;left:50%;bottom:1.5%;transform:translateX(-50%);background:rgba(20,3,10,.74);border:1px solid var(--line);padding:8px 18px;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.08em;backdrop-filter:blur(8px);animation:hintPulse 2.2s ease-in-out infinite;white-space:nowrap;z-index:4;pointer-events:none;transition:opacity .5s}
 @keyframes hintPulse{50%{transform:translateX(-50%) scale(1.06);border-color:var(--gold)}}
-.drag-hint.hide{opacity:0;transition:opacity .5s}
-.badge-float{position:absolute;z-index:3;background:rgba(36,7,17,.78);border:1px solid var(--line);border-radius:18px;padding:12px 16px;backdrop-filter:blur(10px);box-shadow:var(--shadow);animation:floaty 6s ease-in-out infinite}
+.drag-hint.hide{opacity:0}
+.badge-float{position:absolute;z-index:4;background:rgba(36,7,17,.8);border:1px solid var(--line);border-radius:18px;padding:12px 16px;backdrop-filter:blur(10px);box-shadow:var(--shadow);animation:floaty 6s ease-in-out infinite;pointer-events:none}
+@keyframes floaty{50%{transform:translateY(-13px)}}
 .badge-float b{font-family:var(--serif);font-size:1.25rem;color:var(--gold2);display:block;line-height:1}
 .badge-float span{font-size:.76rem;color:var(--muted)}
-.bf1{top:6%;left:-2%}.bf2{bottom:12%;right:-2%;animation-delay:-3s}
+.bf1{top:6%;left:-2%;translate:calc(var(--px)*17px) calc(var(--py)*12px)}.bf2{bottom:12%;right:-2%;animation-delay:-3s;translate:calc(var(--px)*22px) calc(var(--py)*15px)}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.stage{max-width:520px}.bf1{left:0}.bf2{right:0}}
 /* marquee */
 .marquee{overflow:hidden;background:linear-gradient(90deg,var(--gold),#d99a35,var(--gold));color:#2a0a12;transform:rotate(-1.2deg) scale(1.02);padding:13px 0;box-shadow:0 20px 50px rgba(0,0,0,.4)}
@@ -307,10 +322,17 @@ footer .demo-note{font-size:.78rem;opacity:.75;margin-top:20px}
           <span class="chip">Delivery · WhatsApp, iFood, 99 Food e Keeta</span>
         </div>
       </div>
-      <div class="stage" id="stage">
+      <div class="stage" id="stage" tabindex="0" role="img" aria-label="Foto do hambúrguer artesanal Burgertão em apresentação 3D. Arraste para girar.">
         <div class="glow"></div><div class="ring"></div><div class="ring r2"></div>
-        <div class="hero-fallback" role="img" aria-label="Hambúrguer artesanal Burgertão com ingredientes flutuando"></div>
-        <canvas id="gl" aria-label="Hambúrguer 3D interativo. Arraste para girar."></canvas>
+        <div class="orbit"></div><div class="orbit o2"></div>
+        <div class="photo-shadow" aria-hidden="true"></div>
+        <div class="photo3d-wrap" id="photo3dWrap" aria-hidden="true">
+          <div class="photo-arch"></div>
+          <div class="photo-depth"></div>
+          <div class="photo-main"><div class="photo-shine"></div></div>
+          <div class="photo-orb orb1"></div><div class="photo-orb orb2"></div>
+        </div>
+        <div class="stage-particles" id="stageParticles" aria-hidden="true"></div>
         <div class="badge-float bf1"><b>+20 mil</b><span>seguidores no Instagram</span></div>
         <div class="badge-float bf2"><b>18h</b><span>abre todo dia</span></div>
         <div class="drag-hint" id="dragHint">Arraste pra girar</div>
@@ -737,139 +759,141 @@ window.addEventListener("scroll",function(){
   if(ghost&&y<900)ghost.style.transform="translateX(calc(-50% + "+(y*.14)+"px))";
 },{passive:true});
 
-/* ---------- THREE.JS 3D BURGER ---------- */
-function initThree(){
-  if(!window.THREE)return;
-  var canvas=$("#gl"),stage=$("#stage");
-  var renderer;
-  try{renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true})}catch(e){return}
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  var scene=new THREE.Scene();
-  var camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,1.6,9.2);camera.lookAt(0,.1,0);
-  scene.add(new THREE.AmbientLight(0xffe6c4,.75));
-  var key=new THREE.DirectionalLight(0xffd9a0,1.5);key.position.set(4,7,5);key.castShadow=true;
-  key.shadow.mapSize.set(1024,1024);scene.add(key);
-  var rim=new THREE.PointLight(0xff5a2a,1.6,30);rim.position.set(-6,2,-4);scene.add(rim);
-  var fill=new THREE.PointLight(0xe9b44c,.7,25);fill.position.set(5,-2,4);scene.add(fill);
-  var ground=new THREE.Mesh(new THREE.PlaneGeometry(14,14),new THREE.ShadowMaterial({opacity:.32}));
-  ground.rotation.x=-Math.PI/2;ground.position.y=-2.15;ground.receiveShadow=true;scene.add(ground);
-  function mat(color,rough){return new THREE.MeshStandardMaterial({color:color,roughness:rough==null?.55:rough,metalness:.02})}
-  var burger=new THREE.Group();scene.add(burger);
-  var layers=[];
-  function addLayer(mesh,y,explode,spin){
-    mesh.castShadow=true;mesh.receiveShadow=true;
-    mesh.userData={y:y,explode:explode,spin:spin||0};
-    mesh.position.y=y+explode;burger.add(mesh);layers.push(mesh);return mesh;
+/* ---------- PHOTO 3D HERO (real photo, CSS 3D) ---------- */
+(function initPhoto3D(){
+  var stage=$("#stage"),wrap=$("#photo3dWrap"),hint=$("#dragHint"),particles=$("#stageParticles");
+  if(!stage||!wrap)return;
+
+  /* Golden dust in separate depth layers (pure CSS animation after creation). */
+  if(particles&&!reduced){
+    var seed=17;
+    function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+    for(var i=0;i<22;i++){
+      var dot=document.createElement("i");
+      dot.style.setProperty("--x",(4+rnd()*92).toFixed(1)+"%");
+      dot.style.setProperty("--y",(5+rnd()*88).toFixed(1)+"%");
+      dot.style.setProperty("--s",(2+rnd()*3.6).toFixed(1)+"px");
+      dot.style.setProperty("--o",(.32+rnd()*.58).toFixed(2));
+      dot.style.setProperty("--d",(-20+rnd()*46).toFixed(0)+"px");
+      dot.style.setProperty("--dur",(2.6+rnd()*3.4).toFixed(2)+"s");
+      dot.style.setProperty("--delay",(-rnd()*4).toFixed(2)+"s");
+      particles.appendChild(dot);
+    }
   }
-  /* bottom bun */
-  var bunB=new THREE.Mesh(new THREE.CylinderGeometry(1.62,1.45,.5,48),mat(0xc9823e,.5));
-  addLayer(bunB,-1.45,-.9);
-  /* lettuce: wavy disc */
-  var letGeo=new THREE.CircleGeometry(1.85,64);
-  var pos=letGeo.attributes.position;
-  for(var i=0;i<pos.count;i++){var x=pos.getX(i),y2=pos.getY(i),r=Math.sqrt(x*x+y2*y2);
-    pos.setZ(i,Math.sin(Math.atan2(y2,x)*9)*.13*Math.max(0,r-1.1));}
-  letGeo.computeVertexNormals();
-  var lettuce=new THREE.Mesh(letGeo,new THREE.MeshStandardMaterial({color:0x5da244,roughness:.7,side:THREE.DoubleSide}));
-  lettuce.rotation.x=-Math.PI/2;addLayer(lettuce,-1.12,-.45,.4);
-  /* patty with irregular edge */
-  var patGeo=new THREE.CylinderGeometry(1.68,1.68,.46,64,1);
-  var pp=patGeo.attributes.position;
-  for(var j=0;j<pp.count;j++){var px=pp.getX(j),pz=pp.getZ(j),pr=Math.sqrt(px*px+pz*pz);
-    if(pr>1.2){var n=1+Math.sin(Math.atan2(pz,px)*13)*.035;pp.setX(j,px*n);pp.setZ(j,pz*n)}}
-  patGeo.computeVertexNormals();
-  addLayer(new THREE.Mesh(patGeo,mat(0x4a2413,.92)),-.78,0);
-  /* cheese slice rotated, corners drooping via vertex drop */
-  var chGeo=new THREE.BoxGeometry(2.85,.09,2.85,10,1,10);
-  var cp=chGeo.attributes.position;
-  for(var k=0;k<cp.count;k++){var cx=cp.getX(k),cz=cp.getZ(k),d=Math.max(Math.abs(cx),Math.abs(cz));
-    if(d>1.05)cp.setY(k,cp.getY(k)-(d-1.05)*.55)}
-  chGeo.computeVertexNormals();
-  var cheese=new THREE.Mesh(chGeo,mat(0xf39c1d,.32));cheese.rotation.y=Math.PI/4;
-  addLayer(cheese,-.48,.55,-.3);
-  /* tomato */
-  addLayer(new THREE.Mesh(new THREE.CylinderGeometry(1.42,1.42,.2,48),mat(0xc62f24,.35)),-.28,.95);
-  /* onion rings */
-  var onion=new THREE.Group();
-  [[-.55,.25,.62],[.5,-.3,.55],[.05,.62,.48]].forEach(function(o){
-    var ring=new THREE.Mesh(new THREE.TorusGeometry(o[2],.09,12,40),mat(0xe8d7e8,.4));
-    ring.rotation.x=Math.PI/2;ring.position.set(o[0],0,o[1]);ring.castShadow=true;onion.add(ring);
+
+  var MAX_Y=52,MAX_X=24;
+  var targetY=0,targetX=0,currentY=0,currentX=0;
+  var velY=0,velX=0,dragging=false,pointerId=null,lastX=0,lastY=0,lastMove=0;
+  var lastInteraction=performance.now(),hovering=false,hoverY=0,hoverX=0,visible=true;
+  function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
+  function hideHint(){if(hint)hint.classList.add("hide")}
+
+  stage.addEventListener("pointerdown",function(e){
+    dragging=true;pointerId=e.pointerId;lastX=e.clientX;lastY=e.clientY;lastMove=performance.now();
+    velY=0;velX=0;lastInteraction=lastMove;hideHint();
+    if(stage.setPointerCapture){try{stage.setPointerCapture(e.pointerId)}catch(err){}}
   });
-  addLayer(onion,-.08,1.35,.8);
-  /* bacon ribbons */
-  var bacon=new THREE.Group();
-  [-0.62,0,0.62].forEach(function(off,bi){
-    var pts=[];for(var s=0;s<=20;s++){var t=s/20;pts.push(new THREE.Vector3(-1.55+t*3.1,Math.sin(t*Math.PI*3+bi)*.11,off+Math.sin(t*Math.PI*2)*.08))}
-    var tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,.17,8),mat(bi===1?0x8f2f1d:0xa83c22,.45));
-    tube.scale.y=.45;tube.castShadow=true;bacon.add(tube);
+  stage.addEventListener("pointermove",function(e){
+    var now=performance.now();
+    if(dragging&&e.pointerId===pointerId){
+      var dx=e.clientX-lastX,dy=e.clientY-lastY,dt=Math.max(8,now-lastMove);
+      lastX=e.clientX;lastY=e.clientY;lastMove=now;lastInteraction=now;
+      targetY=clamp(targetY+dx*.30,-MAX_Y,MAX_Y);
+      targetX=clamp(targetX-dy*.18,-MAX_X,MAX_X);
+      /* Velocity in degrees/ms, smoothed for a natural throw. */
+      velY=clamp(velY*.62+(dx*.30/dt)*.38,-.58,.58);
+      velX=clamp(velX*.62+(-dy*.18/dt)*.38,-.34,.34);
+      return;
+    }
+    if(e.pointerType==="mouse"&&!reduced){
+      var r=stage.getBoundingClientRect();
+      hovering=true;
+      hoverY=clamp(((e.clientX-r.left)/r.width-.5)*34,-19,19);
+      hoverX=clamp(-((e.clientY-r.top)/r.height-.5)*19,-11,11);
+      lastInteraction=now;
+    }
   });
-  bacon.rotation.y=.5;addLayer(bacon,.16,1.8,-.5);
-  /* top bun dome + sesame */
-  var bunT=new THREE.Group();
-  var dome=new THREE.Mesh(new THREE.SphereGeometry(1.68,48,28,0,Math.PI*2,0,Math.PI/2),mat(0xd18a3f,.42));
-  dome.scale.y=.78;dome.castShadow=true;bunT.add(dome);
-  var seedMat=mat(0xf6e3b8,.5);
-  for(var s2=0;s2<42;s2++){
-    var th=Math.random()*Math.PI*2,ph=Math.random()*.95;
-    var seed=new THREE.Mesh(new THREE.SphereGeometry(.055,8,6),seedMat);
-    seed.scale.set(1.7,.55,1);
-    seed.position.set(1.68*Math.sin(ph)*Math.cos(th),1.68*.78*Math.cos(ph)+.015,1.68*Math.sin(ph)*Math.sin(th));
-    seed.rotation.y=-th;bunT.add(seed);
+  function endDrag(e){
+    if(e&&pointerId!==null&&e.pointerId!==pointerId)return;
+    dragging=false;pointerId=null;lastInteraction=performance.now();
+    if(e&&e.pointerType==="mouse"){
+      var r=stage.getBoundingClientRect();hovering=true;
+      hoverY=clamp(((e.clientX-r.left)/r.width-.5)*34,-19,19);
+      hoverX=clamp(-((e.clientY-r.top)/r.height-.5)*19,-11,11);
+    }
+    if(reduced){velY=0;velX=0}
   }
-  addLayer(bunT,.34,2.45,.25);
-  /* golden particles */
-  var pGeo=new THREE.BufferGeometry(),pCount=130,pArr=new Float32Array(pCount*3);
-  for(var q=0;q<pCount;q++){pArr[q*3]=(Math.random()-.5)*8;pArr[q*3+1]=(Math.random()-.5)*6;pArr[q*3+2]=(Math.random()-.5)*4-1}
-  pGeo.setAttribute("position",new THREE.BufferAttribute(pArr,3));
-  var particles=new THREE.Points(pGeo,new THREE.PointsMaterial({color:0xe9b44c,size:.045,transparent:true,opacity:.75}));
-  scene.add(particles);
-  burger.rotation.x=.12;
-  function resize(){
-    var r=stage.getBoundingClientRect(),w=Math.max(50,r.width),h=Math.max(50,r.height);
-    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
-  }
-  resize();window.addEventListener("resize",resize);
-  var rotY=.4,rotX=.12,velY=.006,velX=0,dragging=false,lastX=0,lastY=0,idle=0;
-  var hint=$("#dragHint");
-  canvas.addEventListener("pointerdown",function(e){dragging=true;lastX=e.clientX;lastY=e.clientY;velY=0;velX=0;canvas.setPointerCapture&&canvas.setPointerCapture(e.pointerId);if(hint)hint.classList.add("hide")});
-  canvas.addEventListener("pointermove",function(e){
-    if(!dragging)return;
-    var dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;
-    rotY+=dx*.012;rotX=Math.max(-.55,Math.min(.75,rotX+dy*.008));
-    velY=dx*.0012;velX=dy*.0008;idle=0;
+  stage.addEventListener("pointerup",endDrag);
+  stage.addEventListener("pointercancel",endDrag);
+  stage.addEventListener("pointerleave",function(){hovering=false});
+  stage.addEventListener("keydown",function(e){
+    var used=true;
+    if(e.key==="ArrowLeft")targetY=clamp(targetY-9,-MAX_Y,MAX_Y);
+    else if(e.key==="ArrowRight")targetY=clamp(targetY+9,-MAX_Y,MAX_Y);
+    else if(e.key==="ArrowUp")targetX=clamp(targetX+6,-MAX_X,MAX_X);
+    else if(e.key==="ArrowDown")targetX=clamp(targetX-6,-MAX_X,MAX_X);
+    else used=false;
+    if(used){e.preventDefault();velY=0;velX=0;lastInteraction=performance.now();hideHint()}
   });
-  function endDrag(){dragging=false}
-  canvas.addEventListener("pointerup",endDrag);canvas.addEventListener("pointercancel",endDrag);
-  var visible=true;
-  if("IntersectionObserver" in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(stage)}
-  var start=performance.now();
-  function ease(t){return 1-Math.pow(1-t,3)}
+
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(stage);
+  }
+
+  var lastFrame=performance.now();
+  function apply(now){
+    var floatY=reduced?0:Math.sin(now/980)*8;
+    var scale=dragging?1.016:1;
+    wrap.style.transform="translate3d(0,"+floatY.toFixed(2)+"px,0) rotateX("+currentX.toFixed(2)+"deg) rotateY("+currentY.toFixed(2)+"deg) scale("+scale+")";
+    stage.style.setProperty("--ry",currentY.toFixed(2));
+    stage.style.setProperty("--rx",currentX.toFixed(2));
+    stage.style.setProperty("--px",(currentY/MAX_Y).toFixed(3));
+    stage.style.setProperty("--py",(currentX/MAX_X).toFixed(3));
+    stage.style.setProperty("--bgx",(-currentY*.58).toFixed(1)+"px");
+    stage.style.setProperty("--shine",(-58+((currentY+MAX_Y)/(MAX_Y*2))*116).toFixed(1)+"%");
+    stage.style.setProperty("--shadow-x",(-currentY*.52).toFixed(1)+"px");
+    stage.style.setProperty("--shadow-scale",(1-Math.abs(currentY)/MAX_Y*.24+floatY*.004).toFixed(3));
+    stage.style.setProperty("--shadow-opacity",(.60-Math.abs(currentY)/MAX_Y*.13-floatY*.004).toFixed(3));
+    stage.setAttribute("data-rotate-y",currentY.toFixed(1));
+    stage.setAttribute("data-rotate-x",currentX.toFixed(1));
+  }
   function frame(now){
     requestAnimationFrame(frame);
+    var dt=Math.min(50,Math.max(1,now-lastFrame));lastFrame=now;
     if(!visible)return;
-    var t=Math.min(1,(now-start)/1900),e=ease(t);
-    layers.forEach(function(l,idx){
-      var lt=Math.max(0,Math.min(1,t*1.25-idx*.035)),le=ease(lt);
-      l.position.y=l.userData.y+l.userData.explode*(1-le)+Math.sin(now/900+idx)*.018*(1-le+.25);
-      if(l.userData.spin)l.rotation.y=l.userData.spin*(1-le);
-    });
-    if(!dragging){idle++;rotY+=velY;rotX+=velX;velY*=.94;velX*=.9;
-      if(idle>90)velY+=(.006-velY)*.02;
-      rotX+=(.12-rotX)*.012;}
-    burger.rotation.y=rotY;burger.rotation.x=rotX;
-    burger.position.y=Math.sin(now/1100)*.09;
-    particles.rotation.y=now/26000;
-    renderer.render(scene,camera);
+
+    if(!dragging&&!reduced){
+      if(Math.abs(velY)>.002||Math.abs(velX)>.002){
+        targetY+=velY*dt;targetX+=velX*dt;
+        if(targetY>MAX_Y){targetY=MAX_Y;velY*=-.38}
+        if(targetY<-MAX_Y){targetY=-MAX_Y;velY*=-.38}
+        if(targetX>MAX_X){targetX=MAX_X;velX*=-.35}
+        if(targetX<-MAX_X){targetX=-MAX_X;velX*=-.35}
+        var friction=Math.exp(-dt/285);velY*=friction;velX*=friction;
+      }else if(hovering){
+        targetY+=(hoverY-targetY)*Math.min(1,dt/150);
+        targetX+=(hoverX-targetX)*Math.min(1,dt/150);
+      }else if(now-lastInteraction>1700){
+        /* Elegant idle sway: always shows the appetizing front of the photo. */
+        var idleY=Math.sin(now/2700)*25;
+        var idleX=Math.sin(now/3500+1.1)*7-1.5;
+        targetY+=(idleY-targetY)*Math.min(1,dt/520);
+        targetX+=(idleX-targetX)*Math.min(1,dt/520);
+      }
+    }
+
+    if(reduced){currentY=targetY;currentX=targetX}
+    else{
+      var follow=1-Math.exp(-dt/(dragging?48:92));
+      currentY+=(targetY-currentY)*follow;
+      currentX+=(targetX-currentX)*follow;
+    }
+    apply(now);
   }
+  apply(performance.now());
   requestAnimationFrame(frame);
-  stage.classList.add("three-on");
-}
-var threeScript=document.createElement("script");
-threeScript.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
-threeScript.async=true;
-threeScript.onload=initThree;
-document.head.appendChild(threeScript);
+})();
+
 
 /* init */
 renderTabs();renderMenu();renderBuilder();renderBuildVisual();renderCart(false);
