@@ -431,10 +431,91 @@ footer p{color:var(--muted)}
 .drawer-foot{background:rgba(5,5,5,.72);border-top-color:rgba(255,255,255,.12)}
 .toast{background:var(--gold);color:#111}
 
+
+/* ===== TELA DE ENTRADA — ESTILO BRASA ===== */
+html.intro-locked,body.intro-locked{overflow:hidden!important;overscroll-behavior:none}
+#intro{position:fixed;inset:0;z-index:300;overflow:hidden;background:#000;color:#fff;isolation:isolate;touch-action:none;cursor:pointer;animation:introFailsafe .65s ease 5.4s forwards}
+.intro-panel{position:absolute;inset:0;overflow:hidden;will-change:transform;transition:transform 1.05s cubic-bezier(.76,0,.24,1) .16s}
+.intro-panel-left{clip-path:inset(0 50% 0 0)}
+.intro-panel-right{clip-path:inset(0 0 0 50%)}
+.intro-photo{position:absolute;inset:-2.5% 0;background:var(--img-macro) center 46%/cover no-repeat;filter:saturate(1.1) contrast(1.06);transform:scale(1.04);animation:introKenBurns 7s ease-in-out infinite alternate;will-change:transform}
+@keyframes introKenBurns{from{transform:scale(1.04) translateY(0)}to{transform:scale(1.13) translateY(-1.4%)}}
+.intro-shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 0 27%,rgba(0,0,0,.42) 64%,rgba(0,0,0,.93) 100%),linear-gradient(180deg,rgba(0,0,0,.78),transparent 30%,transparent 54%,rgba(0,0,0,.94) 100%),linear-gradient(90deg,rgba(0,0,0,.78),transparent 34%,transparent 66%,rgba(0,0,0,.78))}
+.intro-ghost{position:absolute;left:50%;top:13%;transform:translateX(-50%);font-family:var(--cond);font-size:clamp(6rem,20vw,19rem);letter-spacing:.08em;line-height:1;color:rgba(255,255,255,.05);-webkit-text-stroke:1px rgba(255,255,255,.04);white-space:nowrap;pointer-events:none}
+.intro-content{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 20px 76px;transition:opacity .45s ease,transform .65s cubic-bezier(.2,.75,.2,1),filter .45s ease}
+.intro-eyebrow{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--gold);font-size:.74rem;font-weight:800;letter-spacing:.38em;text-transform:uppercase;text-shadow:0 4px 24px rgba(0,0,0,.95);animation:introRise .9s cubic-bezier(.2,.75,.2,1) .15s both}
+.intro-eyebrow:before,.intro-eyebrow:after{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));box-shadow:0 0 12px rgba(255,196,0,.8)}
+.intro-eyebrow:after{background:linear-gradient(90deg,var(--gold),transparent)}
+.intro-title{position:relative;margin-top:20px;font-family:var(--cond);font-size:clamp(4.6rem,15vw,13.5rem);line-height:.86;letter-spacing:.045em;text-transform:uppercase;text-shadow:0 26px 80px rgba(0,0,0,.9);animation:introRise 1s cubic-bezier(.2,.75,.2,1) .3s both}
+.intro-title b{color:var(--gold);font-weight:400}
+.intro-script{display:block;margin-top:-.18em;font-family:var(--script);font-size:clamp(3rem,8vw,6.8rem);line-height:.8;color:var(--gold);transform:rotate(-3deg);text-shadow:0 12px 44px rgba(0,0,0,.95),0 0 36px rgba(255,196,0,.28);animation:introRise 1s cubic-bezier(.2,.75,.2,1) .48s both}
+.intro-sub{margin-top:24px;max-width:620px;color:rgba(255,255,255,.88);font-size:clamp(1rem,2vw,1.15rem);text-shadow:0 4px 28px rgba(0,0,0,.95);animation:introRise .9s cubic-bezier(.2,.75,.2,1) .62s both}
+.intro-enter{margin-top:36px;border:0;border-radius:999px;background:var(--gold);color:#111;padding:18px 46px;font-family:var(--sans);font-size:.95rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 18px 48px rgba(255,196,0,.42),0 0 0 0 rgba(255,196,0,.45);cursor:pointer;transition:transform .25s ease,background .25s ease,box-shadow .25s ease;animation:introRise .9s cubic-bezier(.2,.75,.2,1) .78s both,introPulse 2.2s ease-in-out 1.8s infinite}
+.intro-enter:hover,.intro-enter:focus-visible{background:var(--gold2);transform:translateY(-3px) scale(1.02);box-shadow:0 24px 58px rgba(255,196,0,.55);outline:none}
+.intro-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);color:rgba(255,255,255,.72);font-size:.68rem;font-weight:800;letter-spacing:.34em;text-transform:uppercase;text-indent:.34em;text-shadow:0 3px 18px #000;animation:introRise .9s ease 1s both}
+@keyframes introRise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.intro-script{animation-name:introScriptIn}
+@keyframes introScriptIn{from{opacity:0;transform:translateY(28px) rotate(-7deg) scale(.94)}to{opacity:1;transform:rotate(-3deg)}}
+@keyframes introPulse{0%,100%{box-shadow:0 18px 48px rgba(255,196,0,.42),0 0 0 0 rgba(255,196,0,.42)}50%{box-shadow:0 18px 48px rgba(255,196,0,.42),0 0 0 16px rgba(255,196,0,0)}}
+#intro.opening{pointer-events:none;animation:none}
+#intro.opening .intro-content{opacity:0;transform:scale(1.07);filter:blur(5px)}
+#intro.opening .intro-panel-left{transform:translateX(-101%)}
+#intro.opening .intro-panel-right{transform:translateX(101%)}
+#intro.opening .intro-photo{animation-play-state:paused}
+@keyframes introFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media(max-width:640px){.intro-content{padding:82px 18px 70px}.intro-eyebrow{font-size:.59rem;letter-spacing:.24em;gap:10px}.intro-eyebrow:before,.intro-eyebrow:after{width:24px}.intro-title{font-size:clamp(4.15rem,18vw,6.4rem)}.intro-script{font-size:clamp(2.8rem,13vw,4.4rem)}.intro-enter{padding:17px 42px}.intro-hint{bottom:22px}}
+@media(prefers-reduced-motion:reduce){#intro{display:none!important}}
+
 </style>
 <noscript><style>#intro{display:none}.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
+<!-- TELA DE ENTRADA -->
+<div id="intro" role="dialog" aria-modal="true" aria-label="Entrada da Burgertão Hamburgueria">
+  <div class="intro-panel intro-panel-left" aria-hidden="true"><div class="intro-photo"></div><div class="intro-shade"></div></div>
+  <div class="intro-panel intro-panel-right" aria-hidden="true"><div class="intro-photo"></div><div class="intro-shade"></div></div>
+  <div class="intro-ghost" aria-hidden="true">BURGERTÃO</div>
+  <div class="intro-content">
+    <div class="intro-eyebrow">Hamburgueria artesanal · Socorro, Zona Sul</div>
+    <div class="intro-title">Burger<b>tão</b><span class="intro-script">artesanal</span></div>
+    <p class="intro-sub">O melhor hambúrguer da Zona Sul, feito na brasa e montado do seu jeito.</p>
+    <button class="intro-enter" id="introEnter" type="button">Entrar</button>
+  </div>
+  <div class="intro-hint" aria-hidden="true">Toque para entrar</div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var intro=document.getElementById("intro");
+  if(!intro)return;
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function unlock(){document.documentElement.classList.remove("intro-locked");if(document.body)document.body.classList.remove("intro-locked");}
+  function removeIntro(){unlock();if(intro.parentNode)intro.parentNode.removeChild(intro);}
+  if(reduced){removeIntro();return;}
+  document.documentElement.classList.add("intro-locked");
+  if(document.body)document.body.classList.add("intro-locked");
+  var opening=false,autoTimer=null,failsafeTimer=null;
+  function openIntro(){
+    if(opening)return;
+    opening=true;
+    if(autoTimer)clearTimeout(autoTimer);
+    intro.classList.add("opening");
+    intro.setAttribute("aria-hidden","true");
+    setTimeout(unlock,950);
+    setTimeout(removeIntro,1320);
+  }
+  intro.addEventListener("click",openIntro);
+  intro.addEventListener("touchend",function(e){e.preventDefault();openIntro();},{passive:false});
+  document.addEventListener("keydown",function(e){
+    if(!opening&&(e.key==="Escape"||e.key==="Enter"||e.key===" ")){e.preventDefault();openIntro();}
+  });
+  autoTimer=setTimeout(openIntro,4000);
+  failsafeTimer=setTimeout(function(){if(document.getElementById("intro"))removeIntro();},5600);
+  var btn=document.getElementById("introEnter");
+  if(btn&&btn.focus){try{btn.focus({preventScroll:true});}catch(e){btn.focus();}}
+})();
+</script>
+
 
 <header id="siteHeader">
   <div class="wrap nav">
